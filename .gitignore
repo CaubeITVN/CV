@@ -17,11 +17,6 @@ Du_an/models/
 Du_an/outputs/
 Du_an/notebooks/*.pt
 
-# Ảnh kết quả trung gian sinh lại được bằng script thực hành
-Thuc_hanh/*/output/
-Thuc_hanh/*/ket_qua_*.png
-Thuc_hanh/Buoi2/image.png
-
 # File tạm của Word/Office và hệ điều hành
 ~$*
 *.tmp

@@ -1,6 +1,6 @@
 # Môn Thị giác máy tính (Computer Vision) — Nhóm 04
 
-Repository lưu trữ mã nguồn, notebook huấn luyện/đánh giá và website demo cho đồ án **Phát hiện và nhận diện chữ tiếng Việt trong ảnh cảnh thực tế (VinText)** cùng các bài thực hành trên lớp.
+Repository lưu trữ mã nguồn, notebook huấn luyện/đánh giá và website demo cho đồ án **Phát hiện và nhận diện chữ tiếng Việt trong ảnh cảnh thực tế (VinText)**.
 
 ## Kết quả chính trên tập test VinText (500 ảnh)
 
@@ -32,7 +32,6 @@ CV/
 │   │   ├── static/            # Giao diện HTML/CSS/JS thuần
 │   │   └── requirements.txt
 │   └── PHIEN_BAN.md           # Lịch sử phiên bản các notebook và phân tích kết quả
-├── Thuc_hanh/                 # Bài thực hành trên lớp (Buoi1, Buoi2, Buoi3, Buoi5, Buoi6)
 ├── requirements.txt
 └── requirements-lock.txt
 ```
