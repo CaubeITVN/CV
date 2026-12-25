@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhận diện chữ tiếng Việt</title>
+  <link rel="stylesheet" href="/static/style.css?v=3">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">Aa</span>
+    <div>
+      <h1>Phát hiện &amp; nhận diện chữ tiếng Việt trong ảnh</h1>
+      <p class="sub">Đồ án Thị giác máy tính · Nhóm 04 · Bộ dữ liệu VinText</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" class="tab active" data-tab="demo">Thử nghiệm</button>
+    <button role="tab" class="tab" data-tab="metrics">Kết quả đánh giá</button>
+    <button role="tab" class="tab" data-tab="about">Phương pháp</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ======================= THỬ NGHIỆM ======================= -->
+  <section id="tab-demo" class="panel active">
+    <div class="demo-layout">
+      <aside class="controls">
+        <div class="card">
+          <h2>Chọn ảnh</h2>
+          <label id="dropzone" class="dropzone" tabindex="0">
+            <input id="file-input" type="file" accept="image/*" hidden>
+            <img id="preview" alt="" hidden>
+            <span id="drop-hint">Kéo thả ảnh vào đây<br><small>hoặc bấm để chọn file (JPG, PNG)</small></span>
+          </label>
+          <div class="samples-head">
+            <span>Hoặc chọn ảnh mẫu từ tập test VinText</span>
+          </div>
+          <div id="samples" class="samples"></div>
+        </div>
+
+        <button id="run" class="run-btn" type="button" disabled>Chạy nhận diện</button>
+        <p id="run-hint" class="hint"></p>
+      </aside>
+
+      <section class="results">
+        <div id="results-toolbar" class="toolbar" hidden>
+          <label class="toggle" id="gt-toggle-wrap" hidden>
+            <input type="checkbox" id="gt-toggle" checked> Hiện nhãn đúng
+          </label>
+          <label class="toggle"><input type="checkbox" id="label-toggle" checked> Hiện chữ trên ảnh</label>
+          <span class="legend" id="legend"></span>
+        </div>
+        <div id="results" class="result-grid">
+          <div class="empty">
+            <div class="empty-icon" aria-hidden="true">⌖</div>
+            <p>Chọn một ảnh rồi bấm <b>Chạy nhận diện</b>.</p>
+            <p class="muted">Kết quả của cả 3 phương pháp sẽ được đặt cạnh nhau để so sánh.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ======================= KẾT QUẢ ĐÁNH GIÁ ======================= -->
+  <section id="tab-metrics" class="panel">
+    <div class="card wide">
+      <h2>Kết quả trên tập test VinText (500 ảnh)</h2>
+      <p class="muted">Số liệu đọc từ <code>Du_an/results/&lt;Hệ thống&gt;/v2|v3/metrics_summary.json</code>. Đơn vị: %, trừ FPS và mili-giây.</p>
+      <div id="metrics-charts" class="charts"></div>
+      <div id="metrics-table"></div>
+      <p class="footnote">FPS và độ trễ được đo trên thiết bị chạy từng notebook (hiển thị ngay dưới tên cột: CPU 2 lõi, Tesla T4 hoặc NVIDIA L4), nên không so trực tiếp tốc độ giữa các thiết bị khác nhau. Thời gian/từ của MSER đo tuần tự từng từ trên CPU, còn DBNet và YOLOv8-OBB chạy VietOCR theo lô trên GPU. Thời gian hiển thị ở tab Thử nghiệm đo trực tiếp trên máy chạy website.</p>
+    </div>
+  </section>
+
+  <!-- ======================= PHƯƠNG PHÁP ======================= -->
+  <section id="tab-about" class="panel">
+    <div class="about-grid">
+      <article class="card method-card m-mser_hog_svm">
+        <span class="badge">Truyền thống (v2)</span>
+        <h2>MSER + HOG + SVM</h2>
+        <ol class="flow">
+          <li><b>Tiền xử lý &amp; đa kênh</b>: thu nhỏ cạnh dài ≤ 1280 px, tách kênh xám (CLAHE) + không gian màu Lab (L, a, b).</li>
+          <li><b>Phát hiện &amp; lọc RF</b>: MSER+ / MSER− (Δ = 12, diện tích ≥ 10), lọc hình học + độ rộng nét → Random Forest (150 cây, ngưỡng 0,45) loại vùng nhiễu.</li>
+          <li><b>Gom từ</b>: nối láng giềng phải gần nhất (cùng màu ΔE &lt; 25, độ rộng nét, chiều cao), tách từ theo khoảng cách 0,35·h, gắn dấu thanh/mũ phía trên, xuất tứ giác xoay + NMS.</li>
+          <li><b>Tách ký tự</b>: nắn tứ giác cao 48 px → tự xác định cực tính chữ tối/sáng → nhị phân Sauvola → thành phần liên thông 8 hướng + cắt dính nét theo VPP.</li>
+          <li><b>Nhận diện</b>: HOG 1764 chiều (ô 4×4, khối 2×2 trên 32×32) nén PCA 200 chiều + 6 đặc trưng hình học → SVM nhân RBF (C = 5, 224 lớp) + hiệu chỉnh từ điển (ngưỡng 0,4).</li>
+        </ol>
+        <p class="muted">Chạy hoàn toàn trên CPU. Cải thiện rõ so với v1 nhờ đa kênh Lab, lọc RF và tách ký tự bằng thành phần liên thông, nhưng vẫn hạn chế với nền phức tạp hoặc chữ dính nét.</p>
+      </article>
+      <article class="card method-card m-dbnet_vietocr">
+        <span class="badge">Hiện đại 1 (v3)</span>
+        <h2>DBNet + VietOCR</h2>
+        <ol class="flow">
+          <li><b>Phát hiện</b>: DBNet (ResNet-50 + FPN, khởi tạo từ MMOCR ICDAR2015), suy luận FP16 cạnh dài 1600 px (pad bội 32). Sinh bản đồ xác suất P và ngưỡng T, nhị phân hoá khả vi B̂ = 1 / (1 + e<sup>−50(P−T)</sup>).</li>
+          <li><b>Hậu xử lý</b>: P &gt; 0,40 → điểm tin cậy ≥ 0,65 → nở đa giác Vatti (D′ = A·1,9 / L) → tứ giác xoay nhỏ nhất.</li>
+          <li><b>Nắn vùng chữ</b>: biến đổi phối cảnh tứ giác (xoay 90° nếu chữ dọc) về chuẩn ngang.</li>
+          <li><b>Nhận diện</b>: VietOCR (VGG + Transformer) đã tinh chỉnh trên tập crop GT + hộp DBNet VinText, giải mã tham lam.</li>
+        </ol>
+        <p class="muted">Bám tốt chữ nghiêng và chữ nhỏ nhờ đầu vào 1600 px cùng trọng số khởi tạo tiền huấn luyện ICDAR2015.</p>
+      </article>
+      <article class="card method-card m-yolo_vietocr">
+        <span class="badge">Hiện đại 2 (v3)</span>
+        <h2>YOLOv8-OBB + VietOCR</h2>
+        <ol class="flow">
+          <li><b>Phát hiện</b>: YOLOv8s-OBB tinh chỉnh với một lớp "text" ở kích thước 1280 px, đầu ra là hộp xoay 4 đỉnh (OBB).</li>
+          <li><b>Lọc</b>: độ tin cậy ≥ 0,50, NMS IoU = 0,30 (tối đa 600 hộp).</li>
+          <li><b>Nắn vùng chữ</b>: sắp thứ tự 4 đỉnh bằng tiêu chí góc + cos·√dài, nắn phối cảnh nới lề 2 px để giữ trọn dấu thanh tiếng Việt.</li>
+          <li><b>Nhận diện</b>: VietOCR (VGG + Transformer) tinh chỉnh riêng trên crop GT + crop từ YOLOv8-OBB.</li>
+        </ol>
+        <p class="muted">Đạt kết quả đầu-cuối cao nhất (72,31% F1 trên tập test VinText), hộp xoay ôm sát chữ nghiêng.</p>
+      </article>
+    </div>
+    <div class="card wide">
+      <h2>Đánh giá</h2>
+      <ul class="flow plain">
+        <li><b>Phát hiện</b>: Precision, Recall, F1 theo chuẩn ICDAR. Ghép 1-1 Hungarian giữa đa giác dự đoán và nhãn đúng khi IoU ≥ 0,5, bỏ qua vùng "###".</li>
+        <li><b>Nhận diện</b>: đo trên vùng từ cắt theo nhãn đúng nên không bị lỗi phát hiện ảnh hưởng. Các độ đo: Word Accuracy, CER, WER.</li>
+        <li><b>Đầu-cuối</b>: một từ chỉ tính đúng khi khớp cả vị trí (IoU đa giác ≥ 0,5) và toàn bộ chuỗi ký tự (chuẩn hoá NFC).</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">Ảnh mẫu thuộc bộ dữ liệu VinText (VinAI Research), chỉ dùng cho học tập và nghiên cứu.</footer>
+
+<script src="/static/app.js?v=3"></script>
+</body>
+</html>

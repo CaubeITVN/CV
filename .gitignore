@@ -1,0 +1,29 @@
+# Môi trường Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Tài liệu giảng dạy và báo cáo (không đẩy lên repo code)
+Document/
+Du_an/report/
+
+# Dữ liệu VinText — điều khoản không cho phân phối lại
+Du_an/data/
+
+# Kết quả thực nghiệm và trọng số mô hình (lưu trên Google Drive)
+Du_an/results/
+Du_an/models/
+Du_an/outputs/
+Du_an/notebooks/*.pt
+
+# Ảnh kết quả trung gian sinh lại được bằng script thực hành
+Thuc_hanh/*/output/
+Thuc_hanh/*/ket_qua_*.png
+Thuc_hanh/Buoi2/image.png
+
+# File tạm của Word/Office và hệ điều hành
+~$*
+*.tmp
+Thumbs.db
+desktop.ini

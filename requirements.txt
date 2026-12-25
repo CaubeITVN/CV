@@ -1,0 +1,19 @@
+# Môi trường chung cho môn Thị giác máy tính (code/ + Du_an/)
+opencv-python
+numpy
+matplotlib
+pillow
+scikit-image
+scipy
+# Jupyter kernel để chạy notebook trong VS Code
+ipykernel
+# Đồ án: Notebook 1 (MSER + HOG + SVM chạy local) và nạp mô hình trong website demo
+scikit-learn
+joblib
+pandas
+shapely
+tqdm
+# Website demo của đồ án (Du_an/web) — các gói học sâu nặng xem Du_an/web/requirements.txt
+fastapi
+uvicorn
+python-multipart

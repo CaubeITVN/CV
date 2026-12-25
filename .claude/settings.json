@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "MPLBACKEND": "Agg",
+    "PYTHONUTF8": "1",
+    "PYTHONIOENCODING": "utf-8"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(.venv/Scripts/python.exe:*)",
+      "Bash(./.venv/Scripts/python.exe:*)",
+      "PowerShell(.\\.venv\\Scripts\\python.exe:*)",
+      "PowerShell(.venv\\Scripts\\python.exe:*)",
+      "Read(./Document/**)",
+      "Read(./Thuc_hanh/**)",
+      "Read(./Du_an/**)"
+    ],
+    "deny": [
+      "Edit(./Document/**)",
+      "Write(./Document/**)",
+      "Edit(./.venv/**)",
+      "Write(./.venv/**)"
+    ]
+  }
+}

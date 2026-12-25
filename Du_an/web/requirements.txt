@@ -1,0 +1,29 @@
+# Website demo (Du_an/web). Cài vào venv chung từ thư mục gốc repo:
+#   .\.venv\Scripts\python.exe -m pip install -r Du_an/web/requirements.txt
+# Phần web + phương pháp truyền thống (nhẹ)
+fastapi
+uvicorn
+python-multipart
+opencv-python
+scikit-image   # HOG giống Notebook 1 v2
+scikit-learn
+joblib
+pillow
+shapely
+scipy
+
+# Hai phương pháp hiện đại (nặng).
+# Lưu ý cho GPU Pascal (vd. Quadro P1000, sm_61): cài PyTorch cu124 (không dùng cu126/cu128):
+#   .\.venv\Scripts\python.exe -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+# Hoặc bản CPU:
+#   .\.venv\Scripts\python.exe -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# vietocr ghim pillow==10.2.0 (không cài được trên Python 3.12+) -> cài phụ thuộc rồi cài --no-deps:
+#   .\.venv\Scripts\python.exe -m pip install ultralytics pyclipper einops gdown
+#   .\.venv\Scripts\python.exe -m pip install --no-deps vietocr
+torch
+torchvision
+ultralytics
+pyclipper
+einops
+gdown
+vietocr
